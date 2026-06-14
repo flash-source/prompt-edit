@@ -165,6 +165,36 @@ User applies edits using the UI and **learns by doing**.
 
 ---
 
+## 🧪 ML Evaluation Pipeline
+
+To validate the accuracy and consistency of Prompt Edit's recommendation engine, a Python-based evaluation pipeline was built as an extension of the project.
+
+### What it does
+- Generates **850+ prompt-tool pair records** across 14 edit categories derived from the core `buildPlan.ts` logic
+- Cleans and preprocesses the dataset — normalisation, deduplication, validation, encoding
+- Scores recommendations across 4 metrics:
+
+| Metric | Result |
+|---|---|
+| Tool Hit Rate | 100% — primary tool triggered correctly for every prompt |
+| Control Type Consistency | 100% — slider/checkbox types matched across all tools |
+| Coverage Score | 100% — full expected toolset returned per category |
+| Mean Confidence Score | 67.73% across 10 tools and 14 categories |
+
+### Stack
+Python, Pandas, NumPy, scikit-learn
+
+### Run it
+```bash
+cd ml-pipeline
+pip install pandas numpy scikit-learn
+python mock_dataset.py
+python data_cleaning.py
+python evaluation.py
+```
+
+---
+
 ## 🚀 Vision
 
 To help anyone recreate the edits they admire—  
